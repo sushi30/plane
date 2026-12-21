@@ -262,6 +262,7 @@ class InstanceAdminSignUpEndpoint(View):
 
             # get tokens for user (outside the transaction — session writes must
             # not be held under the DB lock)
+            request.session.pop("oidc_admin_grant", None)
             user_login(request=request, user=user, is_admin=True)
             url = urljoin(base_host(request=request, is_admin=True), "general/")
             return HttpResponseRedirect(url)
@@ -401,6 +402,7 @@ class InstanceAdminSignInEndpoint(View):
         user.save()
 
         # get tokens for user
+        request.session.pop("oidc_admin_grant", None)
         user_login(request=request, user=user, is_admin=True)
         url = urljoin(base_host(request=request, is_admin=True), "general/")
         return HttpResponseRedirect(url)
@@ -418,7 +420,7 @@ class InstanceAdminUserSessionEndpoint(BaseAPIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
-        if request.user.is_authenticated and InstanceAdmin.objects.filter(user=request.user).exists():
+        if InstanceAdminPermission().has_permission(request, self):
             serializer = InstanceAdminMeSerializer(request.user)
             data = {"is_authenticated": True}
             data["user"] = serializer.data

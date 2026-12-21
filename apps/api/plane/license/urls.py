@@ -20,7 +20,11 @@ from plane.license.api.views import (
     InstanceWorkSpaceEndpoint,
 )
 
+from plane.authentication.views.app.oidc import OIDCAdminInitiateEndpoint, OIDCAdminCallbackEndpoint
+
 urlpatterns = [
+    path("admins/oidc/", OIDCAdminInitiateEndpoint.as_view(), name="admin-oidc"),
+    path("admins/oidc/callback/", OIDCAdminCallbackEndpoint.as_view(), name="admin-oidc-callback"),
     path("", InstanceEndpoint.as_view(), name="instance"),
     path("admins/", InstanceAdminEndpoint.as_view(), name="instance-admins"),
     path("admins/me/", InstanceAdminUserMeEndpoint.as_view(), name="instance-admins"),

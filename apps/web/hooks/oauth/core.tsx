@@ -15,6 +15,7 @@ import GithubLightLogo from "@/app/assets/logos/github-black.png?url";
 import GithubDarkLogo from "@/app/assets/logos/github-dark.svg?url";
 import gitlabLogo from "@/app/assets/logos/gitlab-logo.svg?url";
 import googleLogo from "@/app/assets/logos/google-logo.svg?url";
+import oidcLogo from "@/app/assets/logos/oidc-logo.svg?url";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 
@@ -30,13 +31,9 @@ export const useCoreOAuthConfig = (oauthActionText: string): TOAuthConfigs => {
   // store hooks
   const { config } = useInstance();
   // derived values
-  const isOAuthEnabled =
-    (config &&
-      (config?.is_google_enabled ||
-        config?.is_github_enabled ||
-        config?.is_gitlab_enabled ||
-        config?.is_gitea_enabled)) ||
-    false;
+  // OIDC/SSO is always available in this patched build; it is
+  // configured on the backend via environment variables.
+  const isOAuthEnabled = true;
   const oAuthOptions: TOAuthOption[] = [
     {
       id: "google",
@@ -80,6 +77,15 @@ export const useCoreOAuthConfig = (oauthActionText: string): TOAuthConfigs => {
         window.location.assign(`${API_BASE_URL}/auth/gitea/${nextPathQuery}`);
       },
       enabled: config?.is_gitea_enabled,
+    },
+    {
+      id: "oidc",
+      text: `${oauthActionText} with SSO`,
+      icon: <img src={oidcLogo} height={18} width={18} alt="SSO Logo" />,
+      onClick: () => {
+        window.location.assign(`${API_BASE_URL}/auth/oidc/${nextPathQuery}`);
+      },
+      enabled: true,
     },
   ];
 
