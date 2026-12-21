@@ -111,6 +111,7 @@ export function InstanceSignInForm() {
             heading="Manage your Plane instance"
             subHeading="Configure instance-wide settings to secure your instance"
           />
+          <a className="text-center text-sm underline" href={`${API_BASE_URL}/api/instances/admins/oidc/`}>Sign in with SSO</a>
           <form
             className="space-y-4"
             method="POST"
